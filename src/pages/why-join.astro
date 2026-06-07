@@ -1,0 +1,314 @@
+---
+import Base from '../layouts/Base.astro';
+import EcosystemGrid from '../components/EcosystemGrid.astro';
+import AIDemo from '../components/AIDemo.astro';
+import FAQ from '../components/FAQ.astro';
+import CTABand from '../components/CTABand.astro';
+
+const description =
+  "Why JasonSimDistrict: a future-ready real estate growth district for Singapore RES. AI-augmented workflows, coaching, mentorship, and Huttons' growth infrastructure — built for new RES, career switchers, and experienced agents.";
+---
+
+<Base title="Why Join JSD" description={description}>
+  <!-- Page header -->
+  <section class="section why-hero">
+    <div class="container">
+      <header class="why-header reveal">
+        <p class="eyebrow">Why join JSD</p>
+        <h1>The infrastructure you'd build for yourself —<br />ready on day&nbsp;one.</h1>
+        <p class="lead">
+          Plug into systems, AI tooling, mentorship, and a lead-gen brand that already work. Skip
+          the painful guesswork. Spend your energy on the part of real estate that pays:
+          relationships and decisions.
+        </p>
+      </header>
+    </div>
+  </section>
+
+  <!-- Section 1: The Ecosystem -->
+  <EcosystemGrid />
+
+  <!-- Section 2: AI in practice -->
+  <AIDemo />
+
+  <!-- Section 3: Pathways -->
+  <section id="pathways" class="section">
+    <div class="container">
+      <header class="block-header reveal">
+        <p class="eyebrow">Two pathways</p>
+        <h2>Pick the track that matches where you&nbsp;are.</h2>
+        <p class="lead">
+          We don't onboard everyone the same way. The system bends to fit your starting point.
+        </p>
+      </header>
+
+      <article id="new-res" class="pathway-detail reveal">
+        <div class="pathway-detail-head">
+          <p class="pathway-tag">Pathway 01</p>
+          <h3>New RES & Career Switchers</h3>
+        </div>
+        <div class="pathway-detail-body">
+          <p class="lead">
+            For first-timers and professionals moving in from corporate, insurance, banking,
+            marketing, or sales. The goal isn't to "become an agent." It's to build a modern,
+            modern-tooled real estate business — with people who've done it before you.
+          </p>
+
+          <div class="pathway-grid-blocks">
+            <div class="block-item">
+              <h4>Before the licence</h4>
+              <p>
+                NAVIS RES Exam Revision gets you exam-ready. We walk it with you. The licence is the
+                start, not the finish line.
+              </p>
+            </div>
+            <div class="block-item">
+              <h4>First 90 days</h4>
+              <p>
+                Onboard into NAVIS Atlas + Huttons SuperApp. Learn the daily workflow. Get your
+                first three deal conversations going with coaching support.
+              </p>
+            </div>
+            <div class="block-item">
+              <h4>The AI layer</h4>
+              <p>
+                The JSD AI Stack speeds everything: market reads, client comms, content. You're not
+                "learning AI" — you're using it from day one.
+              </p>
+            </div>
+            <div class="block-item">
+              <h4>The human layer</h4>
+              <p>
+                Coaching from a certified NLP practitioner. Clear playbook. A community of agents
+                operating the same system. You do not struggle alone.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article id="experienced-res" class="pathway-detail pathway-detail--inverse reveal">
+        <div class="pathway-detail-head">
+          <p class="pathway-tag">Pathway 02</p>
+          <h3>Experienced RES</h3>
+        </div>
+        <div class="pathway-detail-body">
+          <p class="lead">
+            For agents already in the field who want to scale, not just survive. Layer AI into a
+            workflow that already works for you, plug into a lead-gen brand that's already running,
+            and pick up coaching from someone who's not threatened by your experience.
+          </p>
+
+          <div class="pathway-grid-blocks">
+            <div class="block-item">
+              <h4>AI implementation</h4>
+              <p>
+                Bring your existing pipeline. We map it, find the leverage points, and integrate the
+                AI Stack where it actually saves you time.
+              </p>
+            </div>
+            <div class="block-item">
+              <h4>Real Good Company</h4>
+              <p>
+                Plug into Jason's consumer-facing brand for online lead-gen and marketing — while
+                you continue building your own.
+              </p>
+            </div>
+            <div class="block-item">
+              <h4>Communication coaching</h4>
+              <p>
+                Certified NLP practitioner. Sharpen rapport, client trust, and the conversations
+                that close deals. Not a script — a way of listening.
+              </p>
+            </div>
+            <div class="block-item">
+              <h4>Strategic mentorship</h4>
+              <p>
+                10+ years in the SG market, and an active operator. Real strategy from someone still
+                in the trenches, not a retired figurehead.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Section 4: Training + Lead Gen support combined -->
+  <section class="section section--mist">
+    <div class="container">
+      <div class="support-grid reveal-stagger">
+        <div class="support-block">
+          <p class="eyebrow">Training & mentorship</p>
+          <h2>Coaching, not corporate&nbsp;training.</h2>
+          <p>
+            JSD's coaching layer combines structured programs (NAVIS Brave for communication
+            psychology, NAVIS for ongoing skills) with one-on-one mentorship from Jason. Group
+            calls, sharing sessions, real deal reviews. The shape adjusts to your pathway.
+          </p>
+        </div>
+        <div class="support-block">
+          <p class="eyebrow">Lead generation & marketing</p>
+          <h2>A lead-gen engine that already&nbsp;runs.</h2>
+          <p>
+            Real Good Company is Jason's established consumer brand for online lead-gen and content
+            marketing. New RES learn the system from inside it. Experienced RES tap into the flow
+            while their own brand develops in parallel.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: FAQ -->
+  <FAQ />
+
+  <!-- Section 6: CTA -->
+  <CTABand
+    eyebrow="Next step"
+    headline="One short conversation. Then you decide."
+    subhead="15 minutes with Jason. No script. No pressure. We figure out together whether JSD is the right fit for where you want to go."
+  />
+</Base>
+
+<style>
+  .why-hero {
+    background: linear-gradient(180deg, var(--mist) 0%, var(--paper) 100%);
+    padding-block: clamp(4rem, 8vh, 7rem) clamp(2rem, 5vh, 5rem);
+  }
+
+  .why-header {
+    max-width: 760px;
+  }
+
+  .why-header h1 {
+    font-size: var(--fs-display);
+    line-height: 1.05;
+    margin-bottom: var(--sp-6);
+  }
+
+  .block-header {
+    max-width: 720px;
+    margin-bottom: var(--sp-16);
+  }
+
+  .pathway-detail {
+    background: var(--paper);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: var(--sp-8);
+    scroll-margin-top: 88px;
+  }
+
+  .pathway-detail--inverse {
+    margin-bottom: 0;
+  }
+
+  .pathway-detail-head {
+    background: var(--ink-900);
+    color: var(--paper);
+    padding: var(--sp-8) var(--sp-12);
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-4);
+    flex-wrap: wrap;
+  }
+
+  .pathway-detail--inverse .pathway-detail-head {
+    background: linear-gradient(135deg, var(--ink-800) 0%, var(--blue-500) 100%);
+  }
+
+  .pathway-tag {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.6875rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--cyan-400);
+  }
+
+  .pathway-detail-head h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--paper);
+    line-height: 1.1;
+    margin: 0;
+  }
+
+  .pathway-detail-body {
+    padding: var(--sp-12);
+  }
+
+  .pathway-detail-body .lead {
+    margin-bottom: var(--sp-8);
+    max-width: 64ch;
+  }
+
+  .pathway-grid-blocks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-8);
+  }
+
+  .block-item h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.8125rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-900);
+    margin-bottom: var(--sp-3);
+    padding-bottom: var(--sp-3);
+    border-bottom: 1px solid var(--slate-200);
+    position: relative;
+  }
+
+  .block-item h4::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 24px;
+    height: 1px;
+    background: var(--cyan-400);
+  }
+
+  .block-item p {
+    color: var(--slate-700);
+    line-height: 1.6;
+  }
+
+  .support-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-16);
+  }
+
+  .support-block h2 {
+    margin-bottom: var(--sp-4);
+  }
+
+  .support-block p {
+    color: var(--slate-700);
+    line-height: 1.65;
+  }
+
+  @media (max-width: 880px) {
+    .pathway-detail-head,
+    .pathway-detail-body {
+      padding: var(--sp-8);
+    }
+    .pathway-grid-blocks,
+    .support-grid {
+      grid-template-columns: 1fr;
+      gap: var(--sp-6);
+    }
+    .support-grid {
+      gap: var(--sp-12);
+    }
+  }
+</style>

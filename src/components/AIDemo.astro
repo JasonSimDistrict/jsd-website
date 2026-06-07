@@ -1,0 +1,176 @@
+---
+const workflows = [
+  {
+    icon: 'M',
+    label: 'Market analysis',
+    desc: 'Trend signals, district pricing, comp pulls — summarised by AI in minutes, not hours.',
+  },
+  {
+    icon: 'L',
+    label: 'Listing enhancement',
+    desc: 'Polished, compliant copy. Better photos. Faster turnaround from intake to live.',
+  },
+  {
+    icon: 'C',
+    label: 'Content creation',
+    desc: 'Short-form video scripts, captions, and reels — produced consistently, not occasionally.',
+  },
+  {
+    icon: 'E',
+    label: 'Client explanation',
+    desc: 'AI-generated visuals that make complex deals legible. Clients decide faster, with less anxiety.',
+  },
+  {
+    icon: 'F',
+    label: 'Follow-up systems',
+    desc: 'Never let a warm lead go cold. Templates + reminders + nudges, anchored in your CRM.',
+  },
+  {
+    icon: 'Q',
+    label: 'Lead qualification',
+    desc: 'Spend time on serious buyers. AI helps screen, score, and route enquiries the moment they arrive.',
+  },
+  {
+    icon: 'S',
+    label: 'Social ideation',
+    desc: 'Always know what to post next. Idea pipelines based on real client questions and market shifts.',
+  },
+];
+---
+
+<section class="section section--mist">
+  <div class="container">
+    <header class="block-header reveal">
+      <p class="eyebrow">AI in practice</p>
+      <h2>What AI-augmented work actually looks&nbsp;like.</h2>
+      <p class="lead">
+        Seven concrete workflows from Jason's daily practice. Detailed walkthroughs and screenshots roll out as we share them publicly — until then, here are the shapes.
+      </p>
+    </header>
+
+    <div class="demo-grid reveal-stagger">
+      {workflows.map((w) => (
+        <article class="demo-card">
+          <div class="demo-visual" aria-hidden="true">
+            <span class="demo-icon">{w.icon}</span>
+            <span class="demo-tag">Coming soon</span>
+          </div>
+          <div class="demo-text">
+            <h3>{w.label}</h3>
+            <p>{w.desc}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .block-header {
+    max-width: 720px;
+    margin-bottom: var(--sp-16);
+  }
+
+  .demo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-6);
+  }
+
+  .demo-card {
+    background: var(--paper);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition:
+      transform var(--dur-fast) var(--ease-spring),
+      box-shadow var(--dur-fast) var(--ease-out);
+  }
+
+  .demo-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .demo-visual {
+    aspect-ratio: 16 / 10;
+    background:
+      linear-gradient(135deg, var(--ink-800), var(--ink-900)),
+      radial-gradient(circle at 70% 30%, rgba(56, 189, 248, 0.2), transparent 60%);
+    background-blend-mode: screen;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .demo-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse at center, black, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black, transparent 75%);
+  }
+
+  .demo-icon {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: 0.04em;
+    color: var(--cyan-400);
+    z-index: 1;
+  }
+
+  .demo-tag {
+    position: absolute;
+    top: var(--sp-4);
+    right: var(--sp-4);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.625rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-on-dark-muted);
+    background: rgba(15, 31, 58, 0.6);
+    border: 1px solid var(--ink-600);
+    padding: 0.25rem 0.625rem;
+    border-radius: var(--radius-pill);
+  }
+
+  .demo-text {
+    padding: var(--sp-6);
+  }
+
+  .demo-text h3 {
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 1.125rem;
+    color: var(--ink-900);
+    margin-bottom: var(--sp-2);
+  }
+
+  .demo-text p {
+    color: var(--slate-700);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 1024px) {
+    .demo-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .demo-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

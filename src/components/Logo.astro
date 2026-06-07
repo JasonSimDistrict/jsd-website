@@ -1,0 +1,132 @@
+---
+/**
+ * JSD Logo — Syncopate wordmark with JSD monogram dot accent.
+ * Variants:
+ *   - "full" (default): JSD monogram + "JasonSimDistrict" wordmark in one horizontal lockup
+ *   - "monogram": square JSD only (for favicon, social, compact spaces)
+ *   - "wordmark": text-only "JasonSimDistrict" (for footer)
+ *
+ * Colour adapts via currentColor — set `color` on parent.
+ * Cyan dot is hardcoded to the brand accent (cannot be overridden).
+ */
+
+interface Props {
+  variant?: 'full' | 'monogram' | 'wordmark';
+  height?: number;
+  ariaLabel?: string;
+}
+
+const { variant = 'full', height = 32, ariaLabel = 'JasonSimDistrict' } = Astro.props;
+---
+
+{variant === 'monogram' && (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 64 64"
+    height={height}
+    width={height}
+    role="img"
+    aria-label={ariaLabel}
+    fill="none"
+  >
+    <rect width="64" height="64" rx="14" fill="currentColor" />
+    <text
+      x="50%"
+      y="50%"
+      text-anchor="middle"
+      dominant-baseline="central"
+      font-family="Syncopate, sans-serif"
+      font-weight="700"
+      font-size="17"
+      letter-spacing="1.6"
+      fill="#FFFFFF"
+    >JSD</text>
+    <circle cx="50" cy="50" r="3" fill="#38BDF8" />
+  </svg>
+)}
+
+{variant === 'wordmark' && (
+  <span class="logo-wordmark" aria-label={ariaLabel}>
+    <span class="logo-text">JasonSim</span><span class="logo-dot">.</span><span class="logo-text">District</span>
+  </span>
+)}
+
+{variant === 'full' && (
+  <a href="/" class="logo-lockup" aria-label={ariaLabel}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 64 64"
+      height={height}
+      width={height}
+      aria-hidden="true"
+      fill="none"
+      class="logo-mark"
+    >
+      <rect width="64" height="64" rx="14" fill="currentColor" />
+      <text
+        x="50%"
+        y="50%"
+        text-anchor="middle"
+        dominant-baseline="central"
+        font-family="Syncopate, sans-serif"
+        font-weight="700"
+        font-size="17"
+        letter-spacing="1.6"
+        fill="#FFFFFF"
+      >JSD</text>
+      <circle cx="50" cy="50" r="3" fill="#38BDF8" />
+    </svg>
+    <span class="logo-wordmark">
+      <span class="logo-text">JasonSim</span><span class="logo-dot">.</span><span class="logo-text">District</span>
+    </span>
+  </a>
+)}
+
+<style>
+  .logo-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--ink-900);
+    transition: opacity var(--dur-fast) var(--ease-out);
+  }
+
+  .logo-lockup:hover {
+    opacity: 0.85;
+  }
+
+  .on-dark .logo-lockup,
+  .logo-lockup.on-dark {
+    color: var(--paper);
+  }
+
+  .logo-mark {
+    flex-shrink: 0;
+  }
+
+  .logo-wordmark {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1;
+    display: inline-flex;
+    align-items: baseline;
+  }
+
+  .logo-text {
+    color: currentColor;
+  }
+
+  .logo-dot {
+    color: var(--cyan-400);
+    margin-inline: 0.06em;
+  }
+
+  @media (max-width: 480px) {
+    .logo-wordmark {
+      display: none;
+    }
+  }
+</style>

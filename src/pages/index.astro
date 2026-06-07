@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import AgentCategories from '../components/AgentCategories.astro';
+import PathwayCards from '../components/PathwayCards.astro';
+import Credentials from '../components/Credentials.astro';
+import CTABand from '../components/CTABand.astro';
+
+const description =
+  "JasonSimDistrict (JSD) is a future-ready real estate growth district for Singapore RES. Plug into AI-augmented systems, mentorship, and Huttons' infrastructure — and stop surviving so you can start scaling.";
+---
+
+<Base title="JasonSimDistrict" description={description}>
+  <Hero />
+  <AgentCategories />
+  <PathwayCards />
+  <Credentials />
+  <CTABand />
+</Base>

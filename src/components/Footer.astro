@@ -1,0 +1,194 @@
+---
+import Logo from './Logo.astro';
+
+const year = new Date().getFullYear();
+
+const nav = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/why-join', label: 'Why Join JSD' },
+  { href: '/contact', label: 'Contact' },
+];
+---
+
+<footer class="footer on-dark">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <Logo variant="full" height={40} />
+      </div>
+      <p class="footer-tagline">A future-ready real estate growth district.</p>
+      <p class="footer-meta muted">
+        Building the next generation of AI-augmented real estate professionals in Singapore.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        {nav.map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li>
+          <a href="https://wa.me/6582822486" target="_blank" rel="noopener">
+            WhatsApp
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:jasonsimtt@gmail.com">
+            jasonsimtt@gmail.com
+          </a>
+        </li>
+        <li>
+          <a href="https://www.realgoodcompany.sg" target="_blank" rel="noopener">
+            Real Good Company
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-compliance container">
+    <div class="compliance-block">
+      <p class="compliance-title">Regulatory Compliance</p>
+      <p class="compliance-meta muted">
+        <strong>Jason Sim</strong> · Salesperson Reg. <strong>R052528Z</strong><br />
+        <strong>Huttons Asia Pte Ltd</strong> · Agency Licence <strong>L3008899K</strong>
+      </p>
+    </div>
+    <div class="compliance-block">
+      <p class="copyright muted">
+        © {year} JasonSimDistrict. All rights reserved.
+      </p>
+      <p class="legal muted">
+        Information on this site is for recruitment and informational purposes. It does not constitute a financial or investment recommendation.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--ink-900);
+    color: var(--text-on-dark);
+    padding-top: var(--sp-section);
+    border-top: 1px solid var(--ink-600);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: var(--sp-12);
+    padding-bottom: var(--sp-16);
+  }
+
+  .footer-brand .footer-logo {
+    margin-bottom: var(--sp-4);
+  }
+
+  .footer-tagline {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cyan-400);
+    margin-bottom: var(--sp-3);
+  }
+
+  .footer-meta {
+    max-width: 32ch;
+    font-size: var(--fs-small);
+    line-height: 1.55;
+  }
+
+  .footer-col h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--paper);
+    margin-bottom: var(--sp-6);
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  .footer-col a {
+    color: var(--text-on-dark);
+    font-size: 0.9375rem;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-1);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .footer-col a:hover {
+    color: var(--cyan-400);
+  }
+
+  .footer-col a span {
+    font-size: 0.75rem;
+    opacity: 0.7;
+  }
+
+  .footer-compliance {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-8);
+    padding-block: var(--sp-8);
+    border-top: 1px solid var(--ink-600);
+    font-size: var(--fs-small);
+  }
+
+  .compliance-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.6875rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--paper);
+    margin-bottom: var(--sp-3);
+  }
+
+  .compliance-meta {
+    line-height: 1.7;
+  }
+
+  .compliance-meta strong {
+    color: var(--text-on-dark);
+    font-weight: 600;
+  }
+
+  .copyright {
+    margin-bottom: var(--sp-3);
+  }
+
+  .legal {
+    max-width: 48ch;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 880px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: var(--sp-8);
+    }
+    .footer-compliance {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,470 @@
+---
+import Base from '../layouts/Base.astro';
+
+const description =
+  'Get in touch with Jason Sim — JasonSimDistrict recruitment. WhatsApp, email, or fill the contact form. 15-minute exploratory chats, no pressure.';
+---
+
+<Base title="Contact" description={description}>
+  <section class="section contact-hero">
+    <div class="container">
+      <header class="contact-header reveal">
+        <p class="eyebrow">Contact</p>
+        <h1>15 minutes. No script. No&nbsp;pressure.</h1>
+        <p class="lead">
+          Tell us a little about where you are in your real estate journey. We'll figure out
+          together whether JSD is the right fit for where you want to go.
+        </p>
+      </header>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Form -->
+        <form
+          class="contact-form reveal"
+          method="POST"
+          action="/api/contact"
+          data-contact-form
+          novalidate
+        >
+          <h2 class="form-title">Send a message</h2>
+
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" required autocomplete="name" />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="phone">Phone <span class="optional">(optional)</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pathway">Which pathway best describes you?</label>
+            <select id="pathway" name="pathway" required>
+              <option value="">Select one…</option>
+              <option value="new-res">I'm new to real estate / planning to take RES</option>
+              <option value="career-switcher">I'm switching from another career</option>
+              <option value="experienced-res">I'm an experienced RES looking to scale</option>
+              <option value="exploring">Just exploring — not sure yet</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">What would you like to talk about?</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+
+          <!-- Honeypot (anti-spam) -->
+          <div class="hp" aria-hidden="true">
+            <label for="company">Company (leave blank)</label>
+            <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <button type="submit" class="btn btn--primary form-submit">
+            Send message
+            <span class="arrow" aria-hidden="true">→</span>
+          </button>
+
+          <div class="form-status" role="status" aria-live="polite" data-form-status></div>
+
+          <p class="form-disclaimer muted">
+            Submissions are sent directly to Jason. We never share your details. Typical reply:
+            within one business day.
+          </p>
+        </form>
+
+        <!-- Side cards -->
+        <aside class="contact-side">
+          <a
+            href="https://wa.me/6582822486"
+            target="_blank"
+            rel="noopener"
+            class="contact-card contact-card--wa reveal"
+          >
+            <div class="contact-card-head">
+              <p class="contact-card-eyebrow">Fastest</p>
+              <h3>WhatsApp</h3>
+            </div>
+            <p class="contact-card-text">
+              Quickest way to reach Jason. Tap to start a chat.
+            </p>
+            <p class="contact-card-value">+65 8282 2486</p>
+            <span class="contact-card-cta">
+              Open WhatsApp
+              <span class="arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+
+          <a
+            href="mailto:jasonsimtt@gmail.com"
+            class="contact-card reveal"
+          >
+            <div class="contact-card-head">
+              <p class="contact-card-eyebrow">Email</p>
+              <h3>jasonsimtt@gmail.com</h3>
+            </div>
+            <p class="contact-card-text">
+              For longer notes, document sharing, or async questions.
+            </p>
+            <span class="contact-card-cta">
+              Open mail client
+              <span class="arrow" aria-hidden="true">→</span>
+            </span>
+          </a>
+
+          <div class="contact-card contact-card--quiet reveal">
+            <div class="contact-card-head">
+              <p class="contact-card-eyebrow">What happens next</p>
+            </div>
+            <ol class="next-steps">
+              <li>You reach out — form, WhatsApp, or email.</li>
+              <li>Jason replies within a business day to schedule a 15-min call.</li>
+              <li>Honest conversation about your pathway. You decide what makes sense.</li>
+            </ol>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const status = document.querySelector<HTMLElement>('[data-form-status]');
+
+  if (form && status) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = '';
+      status.dataset.tone = '';
+
+      const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitBtn) submitBtn.textContent = 'Sending…';
+
+      const data = new FormData(form);
+      const payload = Object.fromEntries(data.entries());
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        if (!res.ok) throw new Error(await res.text());
+
+        status.textContent = "Message sent. Jason will reply within a business day. Talk soon.";
+        status.dataset.tone = 'success';
+        form.reset();
+      } catch (err) {
+        console.error(err);
+        status.textContent =
+          "Something went wrong sending the form. Please WhatsApp +65 8282 2486 or email jasonsimtt@gmail.com directly.";
+        status.dataset.tone = 'error';
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = 'Send message <span class="arrow" aria-hidden="true">→</span>';
+        }
+      }
+    });
+  }
+</script>
+
+<style>
+  .contact-hero {
+    background: linear-gradient(180deg, var(--mist) 0%, var(--paper) 100%);
+    padding-block: clamp(4rem, 8vh, 7rem) clamp(2rem, 4vh, 4rem);
+  }
+
+  .contact-header {
+    max-width: 720px;
+  }
+
+  .contact-header h1 {
+    font-size: var(--fs-display);
+    line-height: 1.05;
+    margin-bottom: var(--sp-6);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: var(--sp-12);
+    align-items: start;
+  }
+
+  /* Form */
+  .contact-form {
+    background: var(--paper);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-12);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-6);
+  }
+
+  .form-title {
+    margin-bottom: var(--sp-2);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  .field label {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--ink-900);
+  }
+
+  .optional {
+    color: var(--slate-500);
+    font-weight: 400;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    background: var(--mist);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    padding: 0.875rem 1rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--ink-900);
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out),
+      background var(--dur-fast) var(--ease-out);
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--cyan-400);
+    background: var(--paper);
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 120px;
+    font-family: var(--font-body);
+    line-height: 1.55;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-4);
+  }
+
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .form-submit {
+    align-self: flex-start;
+  }
+
+  .form-status {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    border-radius: var(--radius-md);
+  }
+
+  .form-status[data-tone='success'] {
+    background: rgba(56, 189, 248, 0.1);
+    color: var(--ink-900);
+    padding: var(--sp-4);
+    border-left: 3px solid var(--cyan-400);
+  }
+
+  .form-status[data-tone='error'] {
+    background: #fef2f2;
+    color: #991b1b;
+    padding: var(--sp-4);
+    border-left: 3px solid #ef4444;
+  }
+
+  .form-disclaimer {
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--slate-500);
+  }
+
+  /* Side cards */
+  .contact-side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+
+  .contact-card {
+    display: block;
+    background: var(--paper);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-8);
+    color: inherit;
+    text-decoration: none;
+    transition:
+      transform var(--dur-fast) var(--ease-spring),
+      border-color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
+  }
+
+  .contact-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--cyan-400);
+    box-shadow: var(--shadow-md);
+  }
+
+  .contact-card--wa {
+    background: linear-gradient(135deg, var(--ink-900) 0%, var(--ink-800) 100%);
+    color: var(--paper);
+    border-color: var(--ink-600);
+  }
+
+  .contact-card--wa:hover {
+    border-color: var(--cyan-400);
+  }
+
+  .contact-card--quiet {
+    background: var(--mist);
+    border-color: transparent;
+  }
+
+  .contact-card--quiet:hover {
+    transform: none;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .contact-card-eyebrow {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.625rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--cyan-400);
+    margin-bottom: var(--sp-2);
+  }
+
+  .contact-card h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.125rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-900);
+    margin-bottom: var(--sp-3);
+  }
+
+  .contact-card--wa h3 {
+    color: var(--paper);
+  }
+
+  .contact-card-text {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--slate-700);
+    margin-bottom: var(--sp-3);
+  }
+
+  .contact-card--wa .contact-card-text {
+    color: var(--text-on-dark);
+  }
+
+  .contact-card-value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    letter-spacing: 0.04em;
+    color: var(--paper);
+    margin-bottom: var(--sp-4);
+  }
+
+  .contact-card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    color: var(--cyan-400);
+  }
+
+  .contact-card-cta .arrow {
+    transition: transform var(--dur-fast) var(--ease-spring);
+  }
+
+  .contact-card:hover .contact-card-cta .arrow {
+    transform: translateX(4px);
+  }
+
+  .next-steps {
+    list-style: none;
+    counter-reset: step;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    margin-top: var(--sp-3);
+  }
+
+  .next-steps li {
+    counter-increment: step;
+    position: relative;
+    padding-left: var(--sp-12);
+    color: var(--slate-700);
+    line-height: 1.55;
+    font-size: 0.9375rem;
+  }
+
+  .next-steps li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
+    color: var(--cyan-400);
+  }
+
+  @media (max-width: 880px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: var(--sp-8);
+    }
+    .contact-form {
+      padding: var(--sp-8);
+    }
+    .field-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

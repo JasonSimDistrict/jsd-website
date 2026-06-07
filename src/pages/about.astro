@@ -1,0 +1,321 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import CTABand from '../components/CTABand.astro';
+import jasonHeadshot from '../assets/jason-sim.png';
+
+const description =
+  'Jason Sim is a Singapore real estate professional with 10+ years of experience, certified NLP Coach, and SMU-trained Generative AI for Digital Marketing specialist. Leading JasonSimDistrict at Huttons Asia.';
+---
+
+<Base title="About Jason" description={description}>
+  <section class="section about-hero">
+    <div class="container">
+      <header class="about-header reveal">
+        <p class="eyebrow">About</p>
+        <h1>Meet the person behind&nbsp;JSD.</h1>
+        <p class="lead">
+          A decade of Singapore real estate experience, an AI-forward operating system, and a coach's
+          eye for what actually moves an agent's career.
+        </p>
+      </header>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="container">
+      <div class="about-intro reveal-stagger">
+        <figure class="about-photo">
+          <Image
+            src={jasonHeadshot}
+            alt="Jason Sim — JasonSimDistrict, Huttons Asia"
+            width={520}
+            height={520}
+            loading="eager"
+            class="about-photo-img"
+          />
+          <div class="about-photo-badge">
+            <span class="badge-eyebrow">Salesperson Reg.</span>
+            <span class="badge-value">R052528Z</span>
+          </div>
+        </figure>
+
+        <div class="about-bio">
+          <p class="lead">
+            "Speed is everything in the modern real estate market. Clarity is the only thing that
+            beats speed. AI is how we deliver both — without losing the human relationship that
+            still wins deals."
+          </p>
+          <p>
+            Jason Sim is a Singapore real estate professional with more than ten years in the field.
+            Known for being passion-driven and committed, he's friendly by nature and built his
+            practice on going the extra mile — delivering value-added services that surpass
+            expectations.
+          </p>
+          <p>
+            With a reputation for accessibility, Jason is always ready to assist. His extensive
+            experience and client-centric approach make him a reliable and dedicated professional in
+            an industry that's increasingly volatile and increasingly digital.
+          </p>
+          <p>
+            JasonSimDistrict is the recruitment brand he's built around a simple thesis:
+            <strong>real estate agents who embrace AI will win the next decade</strong> —
+            but only if the human side scales with them.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="container">
+      <header class="block-header reveal">
+        <p class="eyebrow">Credentials</p>
+        <h2>Built on study, not just&nbsp;experience.</h2>
+        <p class="lead">
+          Two qualifications shape how JSD operates: one for the AI engine, one for the human edge.
+        </p>
+      </header>
+
+      <div class="creds-detail reveal-stagger">
+        <article class="cred-detail-card">
+          <p class="cred-detail-tag">AI Engine</p>
+          <h3>Advanced Certificate in Generative AI for Digital Marketing Specialist</h3>
+          <p class="cred-detail-meta">SMU Academy × Tribe Academy</p>
+          <p class="cred-detail-desc">
+            Formal training in applying generative AI to marketing operations — content systems,
+            campaign automation, audience analysis, and the workflow design that makes those tools
+            compound over time.
+          </p>
+        </article>
+
+        <article class="cred-detail-card">
+          <p class="cred-detail-tag">Human Edge</p>
+          <h3>Certified NLP Coach</h3>
+          <p class="cred-detail-meta">The Society of NLP</p>
+          <p class="cred-detail-desc">
+            Not "sales techniques." Communication psychology — rapport mastery, client understanding,
+            confidence building, and persuasive communication that respects the person on the other
+            side of the table.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow">
+      <div class="rgc-card reveal">
+        <div class="rgc-text">
+          <p class="eyebrow">Sister brand</p>
+          <h2>Real Good Company.</h2>
+          <p class="lead">
+            Jason's consumer-facing real estate brand. Where JasonSimDistrict serves agents,
+            Real Good Company serves clients — with a commitment to "a good real estate experience.
+            Everytime."
+          </p>
+          <p>
+            Experienced RES who join JSD can plug into Real Good Company's online lead-gen and
+            marketing infrastructure while building their own brand. The two work as a system.
+          </p>
+          <a href="https://www.realgoodcompany.sg" target="_blank" rel="noopener" class="btn btn--secondary">
+            Visit Real Good Company
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTABand
+    eyebrow="Let's talk"
+    headline="Curious about the JSD pathway for you?"
+    subhead="Whether you're new to real estate, switching careers, or already established — start with a short conversation."
+  />
+</Base>
+
+<style>
+  .about-hero {
+    background:
+      linear-gradient(180deg, var(--mist) 0%, var(--paper) 100%);
+    padding-block: clamp(4rem, 8vh, 7rem) clamp(2rem, 4vh, 4rem);
+  }
+
+  .about-header {
+    max-width: 720px;
+  }
+
+  .about-header h1 {
+    font-size: var(--fs-display);
+    margin-bottom: var(--sp-6);
+    line-height: 1.05;
+  }
+
+  .about-intro {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: var(--sp-16);
+    align-items: start;
+  }
+
+  .about-photo {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: visible;
+    margin: 0;
+  }
+
+  .about-photo-img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    background: var(--mist);
+    box-shadow: var(--shadow-lg);
+    display: block;
+  }
+
+  .about-photo-badge {
+    position: absolute;
+    bottom: -1.25rem;
+    left: -1.25rem;
+    background: var(--ink-900);
+    color: var(--paper);
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    z-index: 1;
+  }
+
+  .badge-eyebrow {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.5625rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--cyan-400);
+  }
+
+  .badge-value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    letter-spacing: 0.06em;
+    color: var(--paper);
+  }
+
+  .about-bio {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+
+  .about-bio .lead {
+    color: var(--ink-900);
+    font-style: italic;
+    border-left: 2px solid var(--cyan-400);
+    padding-left: var(--sp-4);
+    margin-bottom: var(--sp-4);
+  }
+
+  .about-bio p {
+    color: var(--slate-700);
+    line-height: 1.7;
+  }
+
+  .about-bio strong {
+    color: var(--ink-900);
+    font-weight: 700;
+  }
+
+  .creds-detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-6);
+  }
+
+  .cred-detail-card {
+    background: var(--paper);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-8);
+    transition:
+      transform var(--dur-fast) var(--ease-spring),
+      box-shadow var(--dur-fast) var(--ease-out);
+  }
+
+  .cred-detail-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .cred-detail-tag {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.625rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--cyan-400);
+    margin-bottom: var(--sp-3);
+  }
+
+  .cred-detail-card h3 {
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 1.125rem;
+    line-height: 1.3;
+    color: var(--ink-900);
+    margin-bottom: var(--sp-2);
+  }
+
+  .cred-detail-meta {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--slate-500);
+    margin-bottom: var(--sp-4);
+  }
+
+  .cred-detail-desc {
+    color: var(--slate-700);
+    line-height: 1.6;
+  }
+
+  .rgc-card {
+    background: var(--mist);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-12);
+    border-left: 4px solid var(--cyan-400);
+  }
+
+  .rgc-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    max-width: 56ch;
+  }
+
+  .rgc-text h2 {
+    margin-bottom: var(--sp-2);
+  }
+
+  .rgc-text .btn {
+    align-self: flex-start;
+    margin-top: var(--sp-4);
+  }
+
+  @media (max-width: 880px) {
+    .about-intro {
+      grid-template-columns: 1fr;
+      gap: var(--sp-12);
+    }
+    .creds-detail {
+      grid-template-columns: 1fr;
+    }
+    .rgc-card {
+      padding: var(--sp-8);
+    }
+  }
+</style>

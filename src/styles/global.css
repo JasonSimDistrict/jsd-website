@@ -1,0 +1,388 @@
+/* ============================================================
+   JasonSimDistrict — Global Design System
+   See DESIGN.md for rationale. Edit tokens here, not inline.
+   ============================================================ */
+
+/* -- Fonts -- */
+@import url('https://fonts.googleapis.com/css2?family=Sen:wght@400;500;600;700;800&family=Syncopate:wght@400;700&display=swap');
+
+/* -- Reset / base -- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Sen', system-ui, -apple-system, sans-serif;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  color: var(--slate-700);
+  background: var(--paper);
+  overflow-x: hidden;
+}
+
+img,
+picture,
+svg {
+  max-width: 100%;
+  display: block;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+/* -- Design tokens -- */
+:root {
+  /* Palette — see DESIGN.md §4 */
+  --ink-900: #0b1f3a;
+  --ink-800: #102542;
+  --ink-700: #13293d;
+  --ink-600: #1e3a5f;
+  --blue-500: #2563eb;
+  --blue-400: #3b82f6;
+  --cyan-400: #38bdf8;
+  --cyan-300: #7dd3fc;
+  --paper: #ffffff;
+  --mist: #f8fafc;
+  --slate-700: #334155;
+  --slate-500: #64748b;
+  --slate-300: #cbd5e1;
+  --slate-200: #e2e8f0;
+  --text-on-dark: #e2e8f0;
+  --text-on-dark-muted: #94a3b8;
+
+  /* Type scale */
+  --font-display: 'Syncopate', system-ui, sans-serif;
+  --font-body: 'Sen', system-ui, sans-serif;
+  --fs-display: clamp(2.5rem, 6vw, 5rem);
+  --fs-h1: clamp(2rem, 4.5vw, 3.5rem);
+  --fs-h2: clamp(1.5rem, 3vw, 2.25rem);
+  --fs-h3: clamp(1.125rem, 1.5vw, 1.375rem);
+  --fs-lead: clamp(1.125rem, 1.5vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.75rem;
+
+  /* Spacing */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+  --sp-24: 6rem;
+  --sp-32: 8rem;
+  --sp-section: clamp(4rem, 8vw, 8rem);
+  --container: 1200px;
+  --container-narrow: 880px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  /* Shadow */
+  --shadow-sm: 0 1px 2px rgba(15, 31, 58, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 31, 58, 0.08);
+  --shadow-lg: 0 20px 48px rgba(15, 31, 58, 0.12);
+  --shadow-cyan: 0 12px 32px rgba(56, 189, 248, 0.28);
+  --shadow-inset-cyan: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 200ms;
+  --dur-base: 400ms;
+  --dur-slow: 800ms;
+}
+
+/* -- Typography roles -- */
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  text-wrap: balance;
+  color: var(--ink-900);
+}
+
+h1 {
+  font-size: var(--fs-h1);
+  letter-spacing: 0.05em;
+}
+
+h2 {
+  font-size: var(--fs-h2);
+  letter-spacing: 0.06em;
+}
+
+h3 {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+  text-wrap: balance;
+  color: var(--ink-900);
+}
+
+p,
+li {
+  font-family: var(--font-body);
+  text-wrap: pretty;
+}
+
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--slate-700);
+  text-wrap: pretty;
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cyan-400);
+  display: inline-block;
+  margin-bottom: var(--sp-4);
+}
+
+/* Dark section text overrides */
+.on-dark {
+  color: var(--text-on-dark);
+}
+.on-dark h1,
+.on-dark h2,
+.on-dark h3 {
+  color: var(--paper);
+}
+.on-dark .lead {
+  color: var(--text-on-dark);
+}
+.on-dark .muted {
+  color: var(--text-on-dark-muted);
+}
+
+.muted {
+  color: var(--slate-500);
+}
+
+/* -- Layout primitives -- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: var(--container-narrow);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+}
+
+.section {
+  padding-block: var(--sp-section);
+}
+
+.section-tight {
+  padding-block: var(--sp-16);
+}
+
+.section--dark {
+  background: var(--ink-900);
+  color: var(--text-on-dark);
+}
+
+.section--ink {
+  background: var(--ink-800);
+  color: var(--text-on-dark);
+}
+
+.section--mist {
+  background: var(--mist);
+}
+
+/* -- Buttons -- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0.875rem 1.75rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--fs-body);
+  letter-spacing: 0.01em;
+  transition:
+    transform var(--dur-fast) var(--ease-spring),
+    box-shadow var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+  text-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.btn--primary {
+  background: var(--cyan-400);
+  color: var(--ink-900);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-cyan);
+  background: var(--cyan-300);
+}
+
+.btn--secondary {
+  background: transparent;
+  color: var(--cyan-400);
+  box-shadow: var(--shadow-inset-cyan);
+}
+
+.btn--secondary:hover {
+  transform: translateY(-2px);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.on-dark .btn--secondary {
+  color: var(--cyan-400);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ink-900);
+  padding: 0.625rem 1rem;
+}
+
+.btn--ghost:hover {
+  color: var(--blue-500);
+}
+
+.btn .arrow {
+  transition: transform var(--dur-fast) var(--ease-spring);
+}
+.btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* -- Links inline -- */
+.link {
+  color: var(--blue-500);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.link:hover {
+  border-bottom-color: var(--cyan-400);
+}
+
+.on-dark .link {
+  color: var(--cyan-400);
+}
+
+/* -- Focus states (a11y) -- */
+:focus-visible {
+  outline: 2px solid var(--cyan-400);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* -- Scroll reveal utility (paired with IntersectionObserver in Base.astro) -- */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger children via --i custom prop on each child */
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+
+.reveal-stagger.is-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* -- Grid pattern background (subtle district motif) -- */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center center;
+}
+
+/* -- Selection -- */
+::selection {
+  background: var(--cyan-400);
+  color: var(--ink-900);
+}
+
+/* -- Reduced motion -- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal,
+  .reveal-stagger > * {
+    opacity: 1;
+    transform: none;
+  }
+}

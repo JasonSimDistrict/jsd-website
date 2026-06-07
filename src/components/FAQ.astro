@@ -1,0 +1,141 @@
+---
+const faqs = [
+  {
+    q: 'Do I need to know AI to join JSD?',
+    a: "No. The whole point is that we onboard you into the AI workflow. If you can use WhatsApp, you can use the JSD AI Stack. We start with the tools that make your day faster, then layer in the more advanced ones as you're ready.",
+  },
+  {
+    q: 'Is this only for new RES?',
+    a: "No. JSD runs two distinct pathways. New RES and career switchers get a structured ramp from licence prep to first deal. Experienced RES tap into AI implementation for their existing workflow plus Real Good Company's lead-gen infrastructure.",
+  },
+  {
+    q: "I'm switching from a corporate or sales career. Is real estate the right move?",
+    a: 'Possibly. The honest answer comes after a 15-minute conversation, not a website. What we can say: career switchers tend to do well at JSD because the systems and coaching shortcut a lot of the painful first-year guesswork.',
+  },
+  {
+    q: 'What does the commission structure look like?',
+    a: "We discuss commission and onboarding terms in person — they vary based on your experience level, pathway, and the support package that fits. We're transparent in conversation; we just don't put numbers on a public page.",
+  },
+  {
+    q: 'What is Huttons Asia and how is JSD related?',
+    a: 'Huttons Asia is one of Singapore\'s largest real estate agencies (CEA Licence L3008899K). JSD is the team and recruitment brand led by Jason Sim within Huttons. You\'re joining Huttons formally — and joining JSD\'s growth district as your home team.',
+  },
+  {
+    q: 'What is Real Good Company?',
+    a: 'Real Good Company is Jason\'s consumer-facing brand for online lead generation and marketing. Experienced RES at JSD can plug into it to accelerate their lead flow while their own brand is being built.',
+  },
+];
+---
+
+<section class="section">
+  <div class="container-narrow">
+    <header class="faq-header reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2>Honest answers to the questions you probably already&nbsp;have.</h2>
+    </header>
+
+    <div class="faq-list reveal-stagger">
+      {faqs.map((faq, i) => (
+        <details class="faq-item" name="faq" open={i === 0}>
+          <summary>
+            <span>{faq.q}</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            <p>{faq.a}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-header {
+    text-align: center;
+    margin-bottom: var(--sp-12);
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  .faq-item {
+    border-top: 1px solid var(--slate-200);
+    overflow: hidden;
+  }
+
+  .faq-item:last-of-type {
+    border-bottom: 1px solid var(--slate-200);
+  }
+
+  .faq-item summary {
+    cursor: pointer;
+    padding: var(--sp-6) 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--sp-4);
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    color: var(--ink-900);
+    line-height: 1.35;
+    list-style: none;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary:hover {
+    color: var(--blue-500);
+  }
+
+  .faq-icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--slate-300);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 1.25rem;
+    color: var(--slate-500);
+    transition:
+      transform var(--dur-fast) var(--ease-spring),
+      border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+    border-color: var(--cyan-400);
+    color: var(--cyan-400);
+  }
+
+  .faq-body {
+    padding-bottom: var(--sp-6);
+    padding-right: var(--sp-12);
+    color: var(--slate-700);
+    line-height: 1.65;
+    animation: faqIn var(--dur-base) var(--ease-out);
+  }
+
+  @keyframes faqIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 640px) {
+    .faq-body {
+      padding-right: 0;
+    }
+  }
+</style>

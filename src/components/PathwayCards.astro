@@ -1,0 +1,202 @@
+---
+const pathways = [
+  {
+    eyebrow: 'Pathway 01',
+    title: 'New RES & Career Switchers',
+    description:
+      "For first-time agents and professionals moving in from corporate, insurance, banking, marketing or sales. We don't ask you to become an agent — we help you build a modern business with support.",
+    bullets: [
+      'NAVIS RES Exam Revision before you sit the licence',
+      'Onboarding with NAVIS Atlas + Huttons SuperApp from day one',
+      "JSD AI Stack to speed up everything from market analysis to client comms",
+      'Coaching, community, and a clear playbook — you do not struggle alone',
+    ],
+    href: '/why-join#new-res',
+    ctaLabel: 'Explore this pathway',
+  },
+  {
+    eyebrow: 'Pathway 02',
+    title: 'Experienced RES',
+    description:
+      "For agents already in the field who want to scale, not just survive. Add AI to your existing workflow, tap into Real Good Company for lead-gen, and get a coaching layer that respects what you already know.",
+    bullets: [
+      'AI implementation tailored to your existing pipeline',
+      "Plug into Real Good Company's online lead-gen infrastructure",
+      'Communication psychology coaching from a certified NLP practitioner',
+      "Strategic mentorship from someone who's been in the market 10+ years",
+    ],
+    href: '/why-join#experienced-res',
+    ctaLabel: 'Explore this pathway',
+  },
+];
+---
+
+<section class="section">
+  <div class="container">
+    <header class="block-header reveal">
+      <p class="eyebrow">Choose your starting point</p>
+      <h2>Two clear tracks. Same&nbsp;destination.</h2>
+      <p class="lead">A scalable, future-ready real estate business — built on systems, not guesswork.</p>
+    </header>
+
+    <div class="pathway-grid reveal-stagger">
+      {pathways.map((p) => (
+        <article class="pathway-card">
+          <header>
+            <p class="pathway-eyebrow">{p.eyebrow}</p>
+            <h3>{p.title}</h3>
+          </header>
+          <p class="pathway-desc">{p.description}</p>
+          <ul class="pathway-bullets">
+            {p.bullets.map((b) => (
+              <li>
+                <span class="bullet-dot" aria-hidden="true"></span>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+          <a href={p.href} class="pathway-cta">
+            {p.ctaLabel}
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .block-header {
+    max-width: 720px;
+    margin-bottom: var(--sp-16);
+  }
+
+  .pathway-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-6);
+  }
+
+  .pathway-card {
+    background: var(--paper);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-12);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-6);
+    transition:
+      transform var(--dur-fast) var(--ease-spring),
+      box-shadow var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pathway-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.08), transparent 60%);
+    opacity: 0;
+    transition: opacity var(--dur-base) var(--ease-out);
+    pointer-events: none;
+  }
+
+  .pathway-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--cyan-400);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .pathway-card:hover::before {
+    opacity: 1;
+  }
+
+  .pathway-eyebrow {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.6875rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--cyan-400);
+    margin-bottom: var(--sp-2);
+  }
+
+  .pathway-card h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-900);
+    line-height: 1.15;
+  }
+
+  .pathway-desc {
+    color: var(--slate-700);
+    line-height: 1.55;
+  }
+
+  .pathway-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    margin-block: auto;
+  }
+
+  .pathway-bullets li {
+    display: flex;
+    gap: var(--sp-3);
+    align-items: flex-start;
+    color: var(--slate-700);
+    line-height: 1.5;
+  }
+
+  .bullet-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cyan-400);
+    margin-top: 0.55rem;
+    flex-shrink: 0;
+  }
+
+  .pathway-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-family: var(--font-body);
+    font-weight: 700;
+    color: var(--blue-500);
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    width: fit-content;
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+  }
+
+  .pathway-cta:hover {
+    color: var(--ink-900);
+    border-bottom-color: var(--cyan-400);
+  }
+
+  .pathway-cta:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  .pathway-cta .arrow {
+    transition: transform var(--dur-fast) var(--ease-spring);
+  }
+
+  @media (max-width: 880px) {
+    .pathway-grid {
+      grid-template-columns: 1fr;
+    }
+    .pathway-card {
+      padding: var(--sp-8);
+    }
+  }
+</style>

@@ -1,0 +1,181 @@
+---
+const tools = [
+  {
+    badge: 'Group',
+    name: 'NAVIS',
+    desc: 'Group-wide training arm. Continual development for new RES and seasoned agents.',
+    span: 'wide',
+  },
+  {
+    badge: 'Group',
+    name: 'NAVIS Atlas',
+    desc: 'Market navigation with facts and data — fast answers for fast conversations.',
+  },
+  {
+    badge: 'Group',
+    name: 'NAVIS RES Exam Revision',
+    desc: 'Structured prep so new joiners pass the RES licence with confidence.',
+  },
+  {
+    badge: 'Group',
+    name: 'NAVIS Brave',
+    desc: 'Communication psychology — rapport, clarity, and persuasive client conversations.',
+  },
+  {
+    badge: 'Agency',
+    name: 'Huttons SuperApp',
+    desc: 'Including SuperSuit and SuperPicker. Internal proptools that move work forward.',
+    span: 'wide',
+  },
+  {
+    badge: 'External',
+    name: 'Real Good Company',
+    desc: "Jason's sister brand for online lead-gen and marketing. Experienced RES plug in directly.",
+    href: 'https://www.realgoodcompany.sg',
+    external: true,
+  },
+  {
+    badge: 'JSD',
+    name: 'JSD AI Stack',
+    desc: 'Claude, ChatGPT, Gemini, Perplexity, Grok, Lovable, HeyGen, Filmora, CapCut — orchestrated into a daily workflow that compounds.',
+    span: 'wide',
+    highlighted: true,
+  },
+];
+---
+
+<section id="ecosystem" class="section section--dark">
+  <div class="container">
+    <header class="block-header on-dark reveal">
+      <p class="eyebrow">The JSD Ecosystem</p>
+      <h2>Plug into a ready-made growth&nbsp;infrastructure.</h2>
+      <p class="lead">
+        Seven systems. One workflow. Built so you don't start from zero — and don't stay alone when you do.
+      </p>
+    </header>
+
+    <div class="eco-grid reveal-stagger">
+      {tools.map((tool) => {
+        const Tag = tool.external ? 'a' : 'article';
+        const props = tool.external
+          ? { href: tool.href, target: '_blank', rel: 'noopener' }
+          : {};
+        return (
+          <Tag
+            class={`eco-card ${tool.span === 'wide' ? 'is-wide' : ''} ${tool.highlighted ? 'is-jsd' : ''}`}
+            {...props}
+          >
+            <p class="eco-badge">{tool.badge}</p>
+            <h3 class="eco-name">
+              {tool.name}
+              {tool.external && <span class="eco-ext" aria-hidden="true">↗</span>}
+            </h3>
+            <p class="eco-desc">{tool.desc}</p>
+          </Tag>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .block-header {
+    max-width: 720px;
+    margin-bottom: var(--sp-16);
+  }
+
+  .block-header h2 {
+    color: var(--paper);
+  }
+
+  .eco-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--sp-4);
+  }
+
+  .eco-card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--ink-600);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    transition:
+      transform var(--dur-fast) var(--ease-spring),
+      background var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .eco-card:hover {
+    transform: translateY(-3px);
+    background: rgba(56, 189, 248, 0.06);
+    border-color: rgba(56, 189, 248, 0.4);
+  }
+
+  .eco-card.is-wide {
+    grid-column: span 2;
+  }
+
+  .eco-card.is-jsd {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(37, 99, 235, 0.06));
+    border-color: rgba(56, 189, 248, 0.4);
+  }
+
+  .eco-badge {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.625rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--cyan-400);
+  }
+
+  .eco-card.is-jsd .eco-badge {
+    color: var(--cyan-300);
+  }
+
+  .eco-name {
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 1.0625rem;
+    color: var(--paper);
+    line-height: 1.2;
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-2);
+  }
+
+  .eco-ext {
+    font-size: 0.75rem;
+    opacity: 0.6;
+  }
+
+  .eco-desc {
+    color: var(--text-on-dark);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    opacity: 0.85;
+  }
+
+  @media (max-width: 1024px) {
+    .eco-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .eco-card.is-wide {
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .eco-grid {
+      grid-template-columns: 1fr;
+    }
+    .eco-card.is-wide {
+      grid-column: span 1;
+    }
+  }
+</style>

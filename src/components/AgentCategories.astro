@@ -1,0 +1,150 @@
+---
+const categories = [
+  {
+    label: 'Traditional',
+    summary: 'Door-knocking, flyers, cold calls. Manual follow-up, memory-based pipeline.',
+    status: 'Slowly struggling',
+    statusTone: 'warning',
+  },
+  {
+    label: 'Social-media-first',
+    summary: 'Strong content and branding. Limited systems, weak data, hard to scale.',
+    status: 'Stuck at the ceiling',
+    statusTone: 'warning',
+  },
+  {
+    label: 'AI-augmented',
+    summary: 'Systems + AI workflows + human relationships. Speed, clarity, repeatable growth.',
+    status: 'Where JSD operates',
+    statusTone: 'good',
+    highlighted: true,
+  },
+];
+---
+
+<section id="why-now" class="section section--mist">
+  <div class="container">
+    <header class="block-header reveal">
+      <p class="eyebrow">Why this matters now</p>
+      <h2>Real estate isn't a single profession anymore.</h2>
+      <p class="lead">
+        Three kinds of agents are operating in Singapore right now. Only one is built for the next decade.
+      </p>
+    </header>
+
+    <div class="cat-grid reveal-stagger">
+      {categories.map((cat) => (
+        <article class={`cat-card ${cat.highlighted ? 'is-highlighted' : ''}`}>
+          {cat.highlighted && <span class="cat-badge">{cat.status}</span>}
+          <h3>{cat.label}</h3>
+          <p class="cat-summary">{cat.summary}</p>
+          {!cat.highlighted && (
+            <p class={`cat-status cat-status--${cat.statusTone}`}>{cat.status}</p>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .block-header {
+    max-width: 720px;
+    margin-bottom: var(--sp-16);
+  }
+
+  .block-header h2 {
+    margin-bottom: var(--sp-4);
+  }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-6);
+  }
+
+  .cat-card {
+    background: var(--paper);
+    border: 1px solid var(--slate-200);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-8);
+    position: relative;
+    transition:
+      transform var(--dur-fast) var(--ease-spring),
+      box-shadow var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out);
+  }
+
+  .cat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .cat-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-900);
+    margin-bottom: var(--sp-3);
+  }
+
+  .cat-summary {
+    color: var(--slate-700);
+    margin-bottom: var(--sp-6);
+    line-height: 1.55;
+  }
+
+  .cat-status {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .cat-status--warning {
+    color: var(--slate-500);
+  }
+
+  .cat-card.is-highlighted {
+    background: linear-gradient(180deg, var(--ink-900) 0%, var(--ink-800) 100%);
+    border-color: var(--cyan-400);
+    color: var(--text-on-dark);
+    box-shadow: var(--shadow-lg), 0 0 0 1px rgba(56, 189, 248, 0.4);
+  }
+
+  .cat-card.is-highlighted:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-cyan), 0 0 0 1px rgba(56, 189, 248, 0.6);
+  }
+
+  .cat-card.is-highlighted h3 {
+    color: var(--paper);
+  }
+
+  .cat-card.is-highlighted .cat-summary {
+    color: var(--text-on-dark);
+  }
+
+  .cat-badge {
+    position: absolute;
+    top: var(--sp-6);
+    right: var(--sp-6);
+    background: var(--cyan-400);
+    color: var(--ink-900);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.625rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.625rem;
+    border-radius: var(--radius-pill);
+  }
+
+  @media (max-width: 880px) {
+    .cat-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
